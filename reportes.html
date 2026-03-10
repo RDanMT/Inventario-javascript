@@ -41,57 +41,33 @@
                     <!-- Sección Izquierda: Ventas -->
                     <div class="report-card">
                         <div class="report-header">
-                            <h2>Ventas por Categoría</h2>
-                            <span class="report-date">Este mes</span>
+                            <h2>Productos por Categoría</h2>
+                            <span class="report-date">Tiempo Real</span>
                         </div>
 
-                        <div class="progress-item">
-                            <div class="progress-info">
-                                <span>Electrónica</span>
-                                <span>$15,400</span>
-                            </div>
-                            <div class="progress-bar-bg">
-                                <!-- El width dicta qué tan llena está la barra -->
-                                <div class="progress-bar-fill fill-primary" style="width: 75%;"></div>
-                            </div>
-                        </div>
-
-                        <div class="progress-item">
-                            <div class="progress-info">
-                                <span>Accesorios</span>
-                                <span>$4,200</span>
-                            </div>
-                            <div class="progress-bar-bg">
-                                <div class="progress-bar-fill fill-warning" style="width: 45%;"></div>
-                            </div>
-                        </div>
-
-                        <div class="progress-item">
-                            <div class="progress-info">
-                                <span>Pantallas</span>
-                                <span>$8,900</span>
-                            </div>
-                            <div class="progress-bar-bg">
-                                <div class="progress-bar-fill fill-success" style="width: 60%;"></div>
-                            </div>
+                        <!-- Contenedor para el gráfico de Chart.js -->
+                        <div style="position: relative; height:300px; width:100%">
+                            <canvas id="categoryChart"></canvas>
                         </div>
                     </div>
+                    <div class="progress-info">
 
-                    <!-- Sección Derecha: Resumen Rápido -->
-                    <div class="report-sidebar">
-                        <div class="stat-box">
-                            <p>Tasa de Conversión</p>
-                            <h3>4.8%</h3>
-                            <span class="trend trend-up">↑ +1.2%</span>
+
+                        <!-- Sección Derecha: Resumen Rápido -->
+                        <div class="report-sidebar">
+                            <div class="stat-box">
+                                <p>Tasa de Conversión</p>
+                                <h3>4.8%</h3>
+                                <span class="trend trend-up">↑ +1.2%</span>
+                            </div>
+                            <div class="stat-box">
+                                <p>Productos Devueltos</p>
+                                <h3>12</h3>
+                                <span class="trend trend-down">↓ -5%</span>
+                            </div>
                         </div>
-                        <div class="stat-box">
-                            <p>Productos Devueltos</p>
-                            <h3>12</h3>
-                            <span class="trend trend-down">↓ -5%</span>
-                        </div>
+
                     </div>
-
-                </div>
 
             </section>
         </main>
@@ -112,10 +88,11 @@
             </div>
 
             <div class="modal-body">
-                <form action="#" class="product-form">
+                <form action="#" class="product-form" id="new-product-form">
 
                     <div class="form-group">
                         <label for="product-name">Nombre del Producto</label>
+                        <input type="hidden" id="product-id">
                         <input type="text" id="product-name" placeholder="Ej. Laptop M2">
                     </div>
 
@@ -150,12 +127,17 @@
 
             <div class="modal-footer">
                 <label for="modal-toggle" class="btn-secondary">Cancelar</label>
-                <button class="btn-primary">Guardar Producto</button>
+                <button class="btn-primary" id="save-product-btn" type="submit" form="new-product-form">Guardar
+                    Producto</button>
             </div>
 
         </div>
     </div>
 
+    <!-- Librería Chart.js para los gráficos -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Nuestro script principal -->
+    <script src="assets/js/main.js" type="module"></script>
 </body>
 
 </html>

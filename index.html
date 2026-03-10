@@ -42,7 +42,7 @@
                     <div class="card card-total">
                         <div class="card-info">
                             <h3>Total Productos</h3>
-                            <p class="number">1,245</p>
+                            <p class="number" id="total-products">1,245</p>
                         </div>
                         <div class="card-icon">📦</div>
                     </div>
@@ -50,7 +50,7 @@
                     <div class="card card-warning">
                         <div class="card-info">
                             <h3>Bajo Stock</h3>
-                            <p class="number">24</p>
+                            <p class="number" id="low-stock">24</p>
                         </div>
                         <div class="card-icon">⚠️</div>
                     </div>
@@ -58,7 +58,7 @@
                     <div class="card card-danger">
                         <div class="card-info">
                             <h3>Agotados</h3>
-                            <p class="number">5</p>
+                            <p class="number" id="out-of-stock">5</p>
                         </div>
                         <div class="card-icon">❌</div>
                     </div>
@@ -68,7 +68,7 @@
                     <div class="table-header">
                         <h2>Últimos Productos</h2>
                         <!-- Truco Mágico: Reemplazamos el botón por un label conectado al checkbox -->
-                        <label for="modal-toggle" class="btn-primary">+ Nuevo Producto</label>
+                        <label for="modal-toggle" class="btn-primary" id="btn-new-product">+ Nuevo Producto</label>
                     </div>
 
 
@@ -83,43 +83,8 @@
                                 <th>Acciones</th>
                             </tr>
                         </thead>
-                        <tbody>
-                            <!-- Fila 1 -->
-                            <tr>
-                                <td>
-                                    <strong>Laptop Pro M2</strong>
-                                    <span class="text-sm">SKU: LP-001</span>
-                                </td>
-                                <td>Electrónica</td>
-                                <td>45</td>
-                                <td>$1,299.00</td>
-                                <td><span class="badge badge-success">En Stock</span></td>
-                                <td><button class="btn-icon">✏️</button> <button class="btn-icon">🗑️</button></td>
-                            </tr>
-                            <!-- Fila 2 -->
-                            <tr>
-                                <td>
-                                    <strong>Teclado Mecánico</strong>
-                                    <span class="text-sm">SKU: TM-042</span>
-                                </td>
-                                <td>Accesorios</td>
-                                <td>5</td>
-                                <td>$120.00</td>
-                                <td><span class="badge badge-warning">Bajo Stock</span></td>
-                                <td><button class="btn-icon">✏️</button> <button class="btn-icon">🗑️</button></td>
-                            </tr>
-                            <!-- Fila 3 -->
-                            <tr>
-                                <td>
-                                    <strong>Monitor 4K 27"</strong>
-                                    <span class="text-sm">SKU: MN-274K</span>
-                                </td>
-                                <td>Pantallas</td>
-                                <td>0</td>
-                                <td>$350.00</td>
-                                <td><span class="badge badge-danger">Agotado</span></td>
-                                <td><button class="btn-icon">✏️</button> <button class="btn-icon">🗑️</button></td>
-                            </tr>
+                        <tbody id="inventory-body">
+
                         </tbody>
                     </table>
             </section>
@@ -141,10 +106,11 @@
             </div>
 
             <div class="modal-body">
-                <form action="#" class="product-form">
+                <form action="#" class="product-form" id="new-product-form">
 
                     <div class="form-group">
                         <label for="product-name">Nombre del Producto</label>
+                        <input type="hidden" id="product-id">
                         <input type="text" id="product-name" placeholder="Ej. Laptop M2">
                     </div>
 
@@ -179,12 +145,14 @@
 
             <div class="modal-footer">
                 <label for="modal-toggle" class="btn-secondary">Cancelar</label>
-                <button class="btn-primary">Guardar Producto</button>
+                <button class="btn-primary" id="save-product-btn" type="submit" form="new-product-form">Guardar
+                    Producto</button>
             </div>
 
         </div>
     </div>
 
+    <script src="assets/js/main.js" type="module"></script>
 </body>
 
 </html>
