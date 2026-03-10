@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es"> <!--Indica el idioma de la página-->
+
+<head>
+    <meta charset="UTF-8"> <!--Indica la codificación de caracteres-->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!--Indica la configuración de la vista-->
+    <title>Sistema de Inventario</title>
+    <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+
+<body>
+    <div class="app-container">
+
+        <!--Barra Lateral -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>Inventario</h2>
+            </div>
+
+            <!--Navegacion-->
+            <nav class="sidebar-nav">
+                <ul>
+                    <li><a href="index.html" class="active">Resumen</a></li>
+                    <li><a href="productos.html">Productos</a></li>
+                    <li><a href="reportes.html">Reportes</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!--Area Principal-->
+        <main class="main-content">
+            <header class="top-header">
+                <h1>Dashboard</h1>
+                <div class="user-profile">Admin</div>
+            </header>
+
+            <section class="page-content">
+                <!-- CONTENEDOR DE TARJETAS (Usaremos Grid aquí) -->
+                <div class="summary-cards">
+
+                    <!-- Tarjeta 1: Total -->
+                    <div class="card card-total">
+                        <div class="card-info">
+                            <h3>Total Productos</h3>
+                            <p class="number">1,245</p>
+                        </div>
+                        <div class="card-icon">📦</div>
+                    </div>
+                    <!-- Tarjeta 2: Bajo Stock -->
+                    <div class="card card-warning">
+                        <div class="card-info">
+                            <h3>Bajo Stock</h3>
+                            <p class="number">24</p>
+                        </div>
+                        <div class="card-icon">⚠️</div>
+                    </div>
+                    <!-- Tarjeta 3: Agotados -->
+                    <div class="card card-danger">
+                        <div class="card-info">
+                            <h3>Agotados</h3>
+                            <p class="number">5</p>
+                        </div>
+                        <div class="card-icon">❌</div>
+                    </div>
+                </div>
+                <!-- TABLA DE INVENTARIO -->
+                <div class="table-container">
+                    <div class="table-header">
+                        <h2>Últimos Productos</h2>
+                        <!-- Truco Mágico: Reemplazamos el botón por un label conectado al checkbox -->
+                        <label for="modal-toggle" class="btn-primary">+ Nuevo Producto</label>
+                    </div>
+
+
+                    <table class="inventory-table">
+                        <thead>
+                            <tr>
+                                <th>Producto</th>
+                                <th>Categoría</th>
+                                <th>Stock</th>
+                                <th>Precio</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Fila 1 -->
+                            <tr>
+                                <td>
+                                    <strong>Laptop Pro M2</strong>
+                                    <span class="text-sm">SKU: LP-001</span>
+                                </td>
+                                <td>Electrónica</td>
+                                <td>45</td>
+                                <td>$1,299.00</td>
+                                <td><span class="badge badge-success">En Stock</span></td>
+                                <td><button class="btn-icon">✏️</button> <button class="btn-icon">🗑️</button></td>
+                            </tr>
+                            <!-- Fila 2 -->
+                            <tr>
+                                <td>
+                                    <strong>Teclado Mecánico</strong>
+                                    <span class="text-sm">SKU: TM-042</span>
+                                </td>
+                                <td>Accesorios</td>
+                                <td>5</td>
+                                <td>$120.00</td>
+                                <td><span class="badge badge-warning">Bajo Stock</span></td>
+                                <td><button class="btn-icon">✏️</button> <button class="btn-icon">🗑️</button></td>
+                            </tr>
+                            <!-- Fila 3 -->
+                            <tr>
+                                <td>
+                                    <strong>Monitor 4K 27"</strong>
+                                    <span class="text-sm">SKU: MN-274K</span>
+                                </td>
+                                <td>Pantallas</td>
+                                <td>0</td>
+                                <td>$350.00</td>
+                                <td><span class="badge badge-danger">Agotado</span></td>
+                                <td><button class="btn-icon">✏️</button> <button class="btn-icon">🗑️</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+            </section>
+        </main>
+    </div>
+    </div>
+
+    <!-- ==========================================
+         VENTANA MODAL (Con Checkbox Hack)
+         ========================================== -->
+    <!-- Este checkbox es el "interruptor" secreto -->
+    <input type="checkbox" id="modal-toggle" class="modal-checkbox">
+    <div class="modal-overlay">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>Agregar Nuevo Producto</h2>
+                <!-- Otro label para apagar el interruptor -->
+                <label for="modal-toggle" class="btn-icon">✖️</label>
+            </div>
+
+            <div class="modal-body">
+                <form action="#" class="product-form">
+
+                    <div class="form-group">
+                        <label for="product-name">Nombre del Producto</label>
+                        <input type="text" id="product-name" placeholder="Ej. Laptop M2">
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="product-sku">SKU</label>
+                            <input type="text" id="product-sku" placeholder="SKU-000">
+                        </div>
+                        <div class="form-group">
+                            <label for="product-category">Categoría</label>
+                            <select id="product-category">
+                                <option>Seleccione...</option>
+                                <option>Electrónica</option>
+                                <option>Accesorios</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="product-price">Precio ($)</label>
+                            <input type="number" id="product-price" placeholder="0.00">
+                        </div>
+                        <div class="form-group">
+                            <label for="product-stock">Stock Inicial</label>
+                            <input type="number" id="product-stock" placeholder="0">
+                        </div>
+                    </div>
+
+                </form>
+            </div>
+
+            <div class="modal-footer">
+                <label for="modal-toggle" class="btn-secondary">Cancelar</label>
+                <button class="btn-primary">Guardar Producto</button>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+
+</html>

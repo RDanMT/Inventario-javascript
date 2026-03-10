@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es"> <!--Indica el idioma de la página-->
+
+<head>
+    <meta charset="UTF-8"> <!--Indica la codificación de caracteres-->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!--Indica la configuración de la vista-->
+    <title>Sistema de Inventario</title>
+    <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+
+<body>
+    <div class="app-container">
+
+        <!--Barra Lateral -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>Inventario</h2>
+            </div>
+
+            <!--Navegacion-->
+            <nav class="sidebar-nav">
+                <ul>
+                    <li><a href="index.html">Resumen</a></li>
+                    <li><a href="productos.html">Productos</a></li>
+                    <li><a href="reportes.html" class="active">Reportes</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!--Area Principal-->
+        <main class="main-content">
+            <header class="top-header">
+                <h1>Reportes</h1>
+                <div class="user-profile">Admin</div>
+            </header>
+
+            <section class="page-content">
+                <!-- CONTENIDO DE REPORTES -->
+                <div class="reports-container">
+
+                    <!-- Sección Izquierda: Ventas -->
+                    <div class="report-card">
+                        <div class="report-header">
+                            <h2>Ventas por Categoría</h2>
+                            <span class="report-date">Este mes</span>
+                        </div>
+
+                        <div class="progress-item">
+                            <div class="progress-info">
+                                <span>Electrónica</span>
+                                <span>$15,400</span>
+                            </div>
+                            <div class="progress-bar-bg">
+                                <!-- El width dicta qué tan llena está la barra -->
+                                <div class="progress-bar-fill fill-primary" style="width: 75%;"></div>
+                            </div>
+                        </div>
+
+                        <div class="progress-item">
+                            <div class="progress-info">
+                                <span>Accesorios</span>
+                                <span>$4,200</span>
+                            </div>
+                            <div class="progress-bar-bg">
+                                <div class="progress-bar-fill fill-warning" style="width: 45%;"></div>
+                            </div>
+                        </div>
+
+                        <div class="progress-item">
+                            <div class="progress-info">
+                                <span>Pantallas</span>
+                                <span>$8,900</span>
+                            </div>
+                            <div class="progress-bar-bg">
+                                <div class="progress-bar-fill fill-success" style="width: 60%;"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sección Derecha: Resumen Rápido -->
+                    <div class="report-sidebar">
+                        <div class="stat-box">
+                            <p>Tasa de Conversión</p>
+                            <h3>4.8%</h3>
+                            <span class="trend trend-up">↑ +1.2%</span>
+                        </div>
+                        <div class="stat-box">
+                            <p>Productos Devueltos</p>
+                            <h3>12</h3>
+                            <span class="trend trend-down">↓ -5%</span>
+                        </div>
+                    </div>
+
+                </div>
+
+            </section>
+        </main>
+    </div>
+    </div>
+
+    <!-- ==========================================
+         VENTANA MODAL (Con Checkbox Hack)
+         ========================================== -->
+    <!-- Este checkbox es el "interruptor" secreto -->
+    <input type="checkbox" id="modal-toggle" class="modal-checkbox">
+    <div class="modal-overlay">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>Agregar Nuevo Producto</h2>
+                <!-- Otro label para apagar el interruptor -->
+                <label for="modal-toggle" class="btn-icon">✖️</label>
+            </div>
+
+            <div class="modal-body">
+                <form action="#" class="product-form">
+
+                    <div class="form-group">
+                        <label for="product-name">Nombre del Producto</label>
+                        <input type="text" id="product-name" placeholder="Ej. Laptop M2">
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="product-sku">SKU</label>
+                            <input type="text" id="product-sku" placeholder="SKU-000">
+                        </div>
+                        <div class="form-group">
+                            <label for="product-category">Categoría</label>
+                            <select id="product-category">
+                                <option>Seleccione...</option>
+                                <option>Electrónica</option>
+                                <option>Accesorios</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="product-price">Precio ($)</label>
+                            <input type="number" id="product-price" placeholder="0.00">
+                        </div>
+                        <div class="form-group">
+                            <label for="product-stock">Stock Inicial</label>
+                            <input type="number" id="product-stock" placeholder="0">
+                        </div>
+                    </div>
+
+                </form>
+            </div>
+
+            <div class="modal-footer">
+                <label for="modal-toggle" class="btn-secondary">Cancelar</label>
+                <button class="btn-primary">Guardar Producto</button>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+
+</html>

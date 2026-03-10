@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es"> <!--Indica el idioma de la página-->
+
+<head>
+    <meta charset="UTF-8"> <!--Indica la codificación de caracteres-->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!--Indica la configuración de la vista-->
+    <title>Sistema de Inventario</title>
+    <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+
+<body>
+    <div class="app-container">
+
+        <!--Barra Lateral -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>Inventario</h2>
+            </div>
+
+            <!--Navegacion-->
+            <nav class="sidebar-nav">
+                <ul>
+                    <li><a href="index.html">Resumen</a></li>
+                    <li><a href="productos.html" class="active">Productos</a></li>
+                    <li><a href="reportes.html">Reportes</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!--Area Principal-->
+        <main class="main-content">
+            <header class="top-header">
+                <h1>Catalogo de Productos</h1>
+                <div class="user-profile">Admin</div>
+            </header>
+
+            <section class="page-content">
+                <!-- CABECERA DEL CONTENIDO -->
+                <div class="content-header">
+                    <input type="text" class="search-input" placeholder="🔍 Buscar producto por nombre o SKU...">
+                    <div class="content-actions">
+                        <select class="filter-select">
+                            <option>Todas las categorías</option>
+                            <option>Electrónica</option>
+                            <option>Accesorios</option>
+                        </select>
+                        <!-- Truco del modal: ¡Se puede reusar en esta página! -->
+                        <label for="modal-toggle" class="btn-primary">+ Nuevo Producto</label>
+                    </div>
+                </div>
+
+                <!-- CUADRÍCULA DE PRODUCTOS -->
+                <div class="product-grid">
+
+                    <!-- Producto 1 -->
+                    <div class="product-card">
+                        <div class="product-img">
+                            <!-- Usamos imágenes de prueba (placeholders) reales -->
+                            <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=400&q=80"
+                                alt="Laptop M2">
+                            <span class="product-badge badge-success">45 en Stock</span>
+                        </div>
+                        <div class="product-info">
+                            <span class="product-category">Electrónica</span>
+                            <h3 class="product-title">Laptop Pro M2</h3>
+                            <div class="product-price">$1,299.00</div>
+                            <div class="product-actions">
+                                <button class="btn-secondary">Editar</button>
+                                <button class="btn-icon">🗑️</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Producto 2 -->
+                    <div class="product-card">
+                        <div class="product-img">
+                            <img src="https://images.unsplash.com/photo-1595225476474-87563907a212?auto=format&fit=crop&w=400&q=80"
+                                alt="Teclado">
+                            <span class="product-badge badge-warning">5 en Stock</span>
+                        </div>
+                        <div class="product-info">
+                            <span class="product-category">Accesorios</span>
+                            <h3 class="product-title">Teclado Mecánico RGB</h3>
+                            <div class="product-price">$120.00</div>
+                            <div class="product-actions">
+                                <button class="btn-secondary">Editar</button>
+                                <button class="btn-icon">🗑️</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Producto 3 -->
+                    <div class="product-card">
+                        <div class="product-img empty-stock">
+                            <img src="https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?auto=format&fit=crop&w=400&q=80"
+                                alt="Monitor">
+                            <span class="product-badge badge-danger">Agotado</span>
+                        </div>
+                        <div class="product-info">
+                            <span class="product-category">Pantallas</span>
+                            <h3 class="product-title">Monitor 4K 27" UltraWide</h3>
+                            <div class="product-price">$350.00</div>
+                            <div class="product-actions">
+                                <button class="btn-secondary">Editar</button>
+                                <button class="btn-icon">🗑️</button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </section>
+        </main>
+    </div>
+    </div>
+
+    <!-- ==========================================
+         VENTANA MODAL (Con Checkbox Hack)
+         ========================================== -->
+    <!-- Este checkbox es el "interruptor" secreto -->
+    <input type="checkbox" id="modal-toggle" class="modal-checkbox">
+    <div class="modal-overlay">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>Agregar Nuevo Producto</h2>
+                <!-- Otro label para apagar el interruptor -->
+                <label for="modal-toggle" class="btn-icon">✖️</label>
+            </div>
+
+            <div class="modal-body">
+                <form action="#" class="product-form">
+
+                    <div class="form-group">
+                        <label for="product-name">Nombre del Producto</label>
+                        <input type="text" id="product-name" placeholder="Ej. Laptop M2">
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="product-sku">SKU</label>
+                            <input type="text" id="product-sku" placeholder="SKU-000">
+                        </div>
+                        <div class="form-group">
+                            <label for="product-category">Categoría</label>
+                            <select id="product-category">
+                                <option>Seleccione...</option>
+                                <option>Electrónica</option>
+                                <option>Accesorios</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="product-price">Precio ($)</label>
+                            <input type="number" id="product-price" placeholder="0.00">
+                        </div>
+                        <div class="form-group">
+                            <label for="product-stock">Stock Inicial</label>
+                            <input type="number" id="product-stock" placeholder="0">
+                        </div>
+                    </div>
+
+                </form>
+            </div>
+
+            <div class="modal-footer">
+                <label for="modal-toggle" class="btn-secondary">Cancelar</label>
+                <button class="btn-primary">Guardar Producto</button>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+
+</html>
